@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+l<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -22,10 +22,10 @@
       padding: 12px;
     }
 
-    /* Thanh chữ nhỏ ở trên tràn ngang */
     .top-nav {
       width: 100%;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
       margin-bottom: 12px;
@@ -51,7 +51,6 @@
       color: #8f1d24;
     }
 
-    /* Khung trang giãn kín phần còn lại của màn hình */
     .page {
       display: none;
       width: 100%;
@@ -62,7 +61,6 @@
       display: flex;
     }
 
-    /* Trang 1: Thiệp tràn màn hình */
     .card-festive {
       width: 100%;
       flex: 1;
@@ -90,7 +88,6 @@
       margin-bottom: 16px;
     }
 
-    /* clamp() giúp chữ tự to lên trên máy tính và vừa vặn trên điện thoại */
     .hero-title {
       margin: 0;
       font-size: clamp(2.1rem, 6vw, 4.5rem);
@@ -118,7 +115,6 @@
       cursor: pointer;
     }
 
-    /* Trang 2 & 3: Hình ảnh và tâm sự tràn màn hình */
     .sub-card {
       width: 100%;
       flex: 1;
@@ -142,6 +138,15 @@
       display: block;
     }
 
+    .video-box {
+      width: 100%;
+      max-width: 820px;
+      max-height: 68vh;
+      border-radius: 14px;
+      background: #1a1210;
+      display: block;
+    }
+
     .letter-text {
       width: 100%;
       max-width: 760px;
@@ -151,7 +156,6 @@
       font-size: clamp(1rem, 1.5vw, 1.2rem);
     }
 
-    /* Khi mở trên màn hình máy tính (>= 768px): tự dàn ngang 2 bên */
     @media (min-width: 768px) {
       body {
         padding: 20px 28px;
@@ -174,6 +178,7 @@
     <button class="nav-btn active" onclick="showPage('page-home', this)">mở đầu</button>
     <button class="nav-btn" onclick="showPage('page-photo', this)">hehe</button>
     <button class="nav-btn" onclick="showPage('page-letter', this)"> đôi lời santa nhắn nhủ </button>
+    <button class="nav-btn" onclick="showPage('page-video', this)">video</button>
   </nav>
 
   <section id="page-home" class="page active">
@@ -203,12 +208,28 @@ Chúc mọi ván bài chia đến tay con đều là cây thắng!</div>
     </div>
   </section>
 
+  <section id="page-video" class="page">
+    <div class="sub-card">
+      <h2>clip giáng sinh</h2>
+      <video class="video-box" controls playsinline preload="metadata" poster="IMG_2741.jpeg">
+        <source src="video.mp4" type="video/mp4" />
+        Trình duyệt của bạn không hỗ trợ phát video.
+      </video>
+    </div>
+  </section>
+
   <script>
     function showPage(pageId, btnEl) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
       if (btnEl) btnEl.classList.add('active');
+
+      // Tạm dừng video khi rời khỏi trang video để tránh phát tiếng ngầm
+      const video = document.querySelector('#page-video video');
+      if (video && pageId !== 'page-video') {
+        video.pause();
+      }
     }
 
     function goToTab(pageId, btnIndex) {
